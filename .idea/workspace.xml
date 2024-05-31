@@ -4,15 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0a7f7bad-95e1-4b99-b423-b0b97816e865" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/Main.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/modulos/produto/ProdutoTest.java" afterDir="false" />
+    <list default="true" id="0a7f7bad-95e1-4b99-b423-b0b97816e865" name="Changes" comment="API Lojinha">
+      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/dataFactory/ProdutoDataFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/pojo/ComponentePojo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/pojo/ProdutoPojo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/pojo/UsuarioPojo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/modulos/produto/ProdutoTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/modulos/produto/ProdutoTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,6 +46,7 @@
     "JUnit.ProdutoTest.testvalidarLimitesZeradoProibidosValorProduto.executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "git-widget-placeholder": "master",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
@@ -55,7 +56,7 @@
     "project.structure.side.proportion": "0.0"
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.ProdutoTest.testvalidarLimitesZeradoProibidosValorProduto">
+  <component name="RunManager" selected="JUnit.ProdutoTest">
     <configuration name="ProdutoTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="lojinhaAPIAutomacao" />
       <extension name="coverage">
@@ -121,10 +122,10 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.ProdutoTest" />
         <item itemvalue="JUnit.ProdutoTest.testvalidarLimitesZeradoProibidosValorProduto" />
         <item itemvalue="JUnit.ProdutoTest.testvalidarLimitesMaiorSeteMilProibidosValorProduto" />
         <item itemvalue="JUnit.ProdutoTest.testvalidarLimitesProibidosValorProduto" />
-        <item itemvalue="JUnit.ProdutoTest" />
       </list>
     </recent_temporary>
   </component>
@@ -144,6 +145,19 @@
       <option name="presentableId" value="Default" />
       <updated>1716470787894</updated>
     </task>
+    <task id="LOCAL-00001" summary="API Lojinha">
+      <option name="closed" value="true" />
+      <created>1717172758860</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1717172758860</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="API Lojinha" />
+    <option name="LAST_COMMIT_MESSAGE" value="API Lojinha" />
   </component>
 </project>

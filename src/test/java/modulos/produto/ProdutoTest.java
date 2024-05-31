@@ -1,12 +1,19 @@
 package modulos.produto;
 
-import io.restassured.RestAssured;
+import dataFactory.ProdutoDataFactory;
+import dataFactory.UsuarioDataFactory;
 import io.restassured.http.ContentType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import pojo.ComponentePojo;
+import pojo.ProdutoPojo;
+import pojo.UsuarioPojo;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import static io.restassured.RestAssured.*;
-import static io.restassured.matcher.RestAssuredMatchers.*;
 import static org.hamcrest.Matchers.*;
 
 @DisplayName("Testes de API Rest do modulo de produto")
@@ -21,47 +28,28 @@ public class ProdutoTest {
         baseURI = "http://165.227.93.41";
         basePath = "/lojinha";
 
+
         //obter token do usuario admin
 
         this.token = given()
                 .contentType(ContentType.JSON)
-                .body("{\n" +
-                        "  \"usuarioLogin\": \"admin\",\n" +
-                        "  \"usuarioSenha\": \"admin\"\n" +
-                        "}")
+                .body(UsuarioDataFactory.criarUsuarioAdministrador())
                 .when()
-                .post("/v2/login")
+                     .post("/v2/login")
                 .then()
-                .extract()
+                     .extract()
                 .path("data.token");
 
     }
 
     @Test
-    @DisplayName("Validar os limites proibidos do valor do produto")
+    @DisplayName("Validar os limites acima da regra de negócio são proibidos do valor do produto")
     public void testvalidarLimitesMaiorSeteMilProibidosValorProduto(){
 
         given()
                 .contentType(ContentType.JSON)
                 .header("token", this.token)
-                .body("{\n" +
-                        "  \"produtoNome\": \"Notebook Dell Inspirion\",\n" +
-                        "  \"produtoValor\": 7000.01,\n" +
-                        "  \"produtoCores\": [\n" +
-                        "    \"Preto\", \"Branco\", \"Amarelo\"\n" +
-                        "  ],\n" +
-                        "  \"produtoUrlMock\": \"string\",\n" +
-                        "  \"componentes\": [\n" +
-                        "    {\n" +
-                        "      \"componenteNome\": \"Controle\",\n" +
-                        "      \"componenteQuantidade\": 6\n" +
-                        "    },\n" +
-                        "    {\n" +
-                        "      \"componenteNome\": \"Jogo de Futebol\",\n" +
-                        "      \"componenteQuantidade\": 1\n" +
-                        "    }\n" +
-                        "  ]\n" +
-                        "}")
+                .body(ProdutoDataFactory.criarProdutoComumComOValorIgual(0.00))
         .when()
                 .post("/v2/produtos")
         .then()
@@ -72,30 +60,13 @@ public class ProdutoTest {
     }
 
     @Test
-    @DisplayName("Validar os limites proibidos do valor do produto")
+    @DisplayName("Validar os limites abaixo são proibidos do valor do produto")
     public void testvalidarLimitesZeradoProibidosValorProduto(){
 
         given()
                 .contentType(ContentType.JSON)
                 .header("token", this.token)
-                .body("{\n" +
-                        "  \"produtoNome\": \"Notebook Dell Inspirion\",\n" +
-                        "  \"produtoValor\": 0.00,\n" +
-                        "  \"produtoCores\": [\n" +
-                        "    \"Preto\", \"Branco\", \"Amarelo\"\n" +
-                        "  ],\n" +
-                        "  \"produtoUrlMock\": \"string\",\n" +
-                        "  \"componentes\": [\n" +
-                        "    {\n" +
-                        "      \"componenteNome\": \"Controle\",\n" +
-                        "      \"componenteQuantidade\": 6\n" +
-                        "    },\n" +
-                        "    {\n" +
-                        "      \"componenteNome\": \"Jogo de Futebol\",\n" +
-                        "      \"componenteQuantidade\": 1\n" +
-                        "    }\n" +
-                        "  ]\n" +
-                        "}")
+                .body(ProdutoDataFactory.criarProdutoComumComOValorIgual(7000.01))
                 .when()
                 .post("/v2/produtos")
                 .then()
