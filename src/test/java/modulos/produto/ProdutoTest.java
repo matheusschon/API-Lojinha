@@ -29,7 +29,7 @@ public class ProdutoTest {
         basePath = "/lojinha";
 
 
-        //obter token do usuario admin
+        //obter token do usuario de admin
 
         this.token = given()
                 .contentType(ContentType.JSON)
