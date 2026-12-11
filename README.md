@@ -9,10 +9,10 @@ Suíte de testes automatizados da **API Lojinha** (API REST de produtos e usuár
 
 ## 🎯 O que é testado
 
-- Cadastro de produtos com dados válidos
-- Regras de negócio de valor do produto (limites mínimo e máximo)
-- Autenticação do usuário antes das chamadas protegidas
-- Validação de status code e do corpo da resposta
+- Login do usuário antes de cada teste e uso do token nas chamadas protegidas
+- Regra de negócio do valor do produto: valor zerado é proibido
+- Regra de negócio do valor do produto: valor acima de R$ 7.000,00 é proibido
+- Validação de status code e da mensagem de erro retornada
 
 ## 🧱 Estrutura
 
@@ -28,7 +28,7 @@ src/test/java
 
 - **Data Factory:** a massa de teste fica separada dos testes, o que deixa os cenários limpos e fáceis de manter
 - **POJOs:** o corpo das requisições é montado com objetos Java e serializado com Jackson, sem JSON escrito à mão
-- **Testes independentes:** cada teste prepara o próprio contexto
+- **Testes de valor limite:** os cenários exploram as bordas da regra de negócio
 
 ## ▶️ Como executar
 
